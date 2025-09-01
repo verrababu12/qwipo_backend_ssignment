@@ -1,0 +1,72 @@
+@baseUrl = http://localhost:3001/api
+
+
+###
+GET http://localhost:3001
+
+
+###
+# 1. Create a new customer
+POST {{baseUrl}}/customers
+Content-Type: application/json
+
+{
+  "first_name": "Veera",
+  "last_name": "Babu",
+  "phone_number": "1234567890"
+}
+
+###
+# 2. Get all customers
+GET {{baseUrl}}/customers
+
+###
+# 3. Get single customer by ID
+GET {{baseUrl}}/customers/2
+
+###
+# 4. Update a customer
+PUT {{baseUrl}}/customers/2
+Content-Type: application/json
+
+{
+  "first_name": "Veeresh",
+  "last_name": "Bab",
+  "phone_number": "9876543210"
+}
+
+###
+# 5. Delete a customer
+DELETE {{baseUrl}}/customers/2
+
+###
+# 6. Add address for a customer
+POST {{baseUrl}}/customers/2/addresses
+Content-Type: application/json
+
+{
+  "address_details": "123 Main St, Apt 4",
+  "city": "New York",
+  "state": "NY",
+  "pin_code": "10001"
+}
+
+###
+# 7. Get all addresses for a customer
+GET {{baseUrl}}/customers/2/addresses
+
+###
+# 8. Update a specific address
+PUT {{baseUrl}}/addresses/1
+Content-Type: application/json
+
+{
+  "address_details": "456 Park Ave",
+  "city": "New York",
+  "state": "NY",
+  "pin_code": "10002"
+}
+
+###
+# 9. Delete an address
+DELETE {{baseUrl}}/addresses/2
